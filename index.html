@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE YANGTZE VOYAGER - Wuhan Travel Guide</title>
+    <!-- Tailwind CSS for modern UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Noto+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --wuhan-blue: #005F8C;
+            --wuhan-red: #C2332F;
+            --warm-grey: #FCFAF8;
+            --charcoal: #282828;
+            --faint-blue: #F0F7FA;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background-color: var(--warm-grey);
+            color: var(--charcoal);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Noto Serif', serif;
+        }
+
+        /* Hero Text Animation with Fluidity */
+        .fluid-text {
+            animation: fluidFloat 6s ease-in-out infinite alternate;
+            display: block;
+        }
+        @keyframes fluidFloat {
+            0% { transform: translateY(0) rotate(-1.5deg); }
+            100% { transform: translateY(-15px) rotate(1.5deg); }
+        }
+
+        /* Fixed Navigation Improvements */
+        .nav-container {
+            scrollbar-width: none; 
+        }
+        .nav-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .section-title {
+            border-left: 8px solid var(--wuhan-red);
+            background: var(--wuhan-blue);
+            color: white;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pull-quote {
+            position: relative;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin: 3rem 0;
+        }
+        .pull-quote::before {
+            content: "";
+            position: absolute;
+            top: 15px; left: 15px;
+            width: 50px; height: 50px;
+            border-top: 4px solid var(--wuhan-blue);
+            border-left: 4px solid var(--wuhan-blue);
+        }
+        .pull-quote::after {
+            content: "";
+            position: absolute;
+            bottom: 15px; right: 15px;
+            width: 50px; height: 50px;
+            border-bottom: 4px solid var(--wuhan-blue);
+            border-right: 4px solid var(--wuhan-blue);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-box {
+            background-color: #FFF5F5;
+            border: 1px solid #FED7D7;
+            border-left: 5px solid var(--wuhan-red);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+        .carousel-slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .carousel-btn:hover { background: var(--wuhan-red); }
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .carousel-dot.active {
+            background: var(--wuhan-red);
+            width: 24px;
+            border-radius: 10px;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-tag {
+            background: var(--wuhan-blue);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        img {
+            background-color: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 bg-[#005F8C] text-white shadow-lg py-3 px-4 md:px-6">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
+            <div class="flex items-center justify-between w-full md:w-auto">
+                <div class="font-bold tracking-tighter text-base md:text-lg uppercase whitespace-nowrap">The Yangtze Voyager</div>
+                <div class="md:hidden text-[9px] bg-[#C2332F] px-2 py-0.5 rounded-full font-bold">2026</div>
+            </div>
+            
+            <div class="nav-container flex space-x-4 md:space-x-6 text-[9px] md:text-[10px] uppercase font-bold tracking-widest overflow-x-auto w-full md:w-auto pb-1 md:pb-0 justify-start md:justify-end border-t border-white border-opacity-10 md:border-t-0 pt-2 md:pt-0">
+                <a href="#intro" class="hover:text-red-300 transition shrink-0">Introduction</a>
+                <a href="#logistics" class="hover:text-red-300 transition shrink-0">Arrival</a>
+                <a href="#highlights" class="hover:text-red-300 transition shrink-0">Highlights</a>
+                <a href="#culinary" class="hover:text-red-300 transition shrink-0">Culinary</a>
+                <a href="#experiences" class="hover:text-red-300 transition shrink-0">Experiences</a>
+                <a href="#reflections" class="hover:text-red-300 transition shrink-0">Reflections</a>
+                <a href="#conclusion" class="hover:text-red-300 transition shrink-0">Conclusion</a>
+                <a href="#guide" class="hover:text-red-300 transition shrink-0">Guide</a>
+            </div>
+            
+            <div class="hidden md:block text-[10px] bg-[#C2332F] px-3 py-1 rounded-full font-bold ml-4">2026 EDITION</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center overflow-hidden bg-gray-900">
+        <div class="absolute inset-0 opacity-50 scale-110">
+            <img src="18.jpg" alt="Wuhan Skyline" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="bg-black bg-opacity-40 backdrop-blur-md p-10 md:p-20 inline-block max-w-4xl border-l-[12px] border-[#C2332F] rounded-r-lg shadow-2xl">
+                <div class="space-y-4 mb-12">
+                    <span class="text-white text-lg md:text-xl uppercase tracking-[0.4em] font-light">A Wuhan Journey</span>
+                    <h1 class="text-6xl md:text-9xl font-bold text-white fluid-text" style="animation-delay: 0s;">STEAM,</h1>
+                    <h1 class="text-6xl md:text-9xl font-bold text-white fluid-text" style="animation-delay: 0.6s; padding-left: 3rem;">STEEL,</h1>
+                    <h1 class="text-7xl md:text-[9rem] font-bold text-[#C2332F] fluid-text" style="animation-delay: 1.2s; padding-left: 1.5rem;">SOUL.</h1>
+                </div>
+                <div class="text-white space-y-8">
+                    <div class="space-y-2">
+                        <p class="text-xl md:text-3xl font-black leading-tight uppercase tracking-tight">Uncovering the Pulse of Central China</p>
+                        <div class="h-1 w-24 bg-[#C2332F]"></div>
+                    </div>
+                    
+                    <!-- Course and Author Info -->
+                    <div class="pt-8 border-t border-white border-opacity-20 flex flex-col md:flex-row md:items-center gap-4 md:gap-10">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold mb-1">Course</p>
+                            <p class="text-xs md:text-sm font-bold uppercase">AOE7017 Style and Forms of Writing</p>
+                        </div>
+                        <div class="hidden md:block w-px h-10 bg-white bg-opacity-20"></div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold mb-1">Author</p>
+                            <p class="text-xs md:text-sm font-bold uppercase">Song Jincheng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white opacity-50">
+            <i data-lucide="chevron-down" size="32"></i>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-20 space-y-32">
+
+        <!-- 1. Introduction -->
+        <section id="intro" class="reveal max-w-5xl mx-auto">
+            <h2 class="section-title text-3xl font-bold">1. Introduction: The Pulse of Central China</h2>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg leading-relaxed">
+                    <p class="text-[#005F8C] font-bold text-2xl serif italic">
+                        While the waters of the Yangtze are ever-flowing, the river remains the timeless soul of the city.
+                    </p>
+                    <p>
+                        Situated at the confluence of the mighty Yangtze and the Han River, Wuhan stands not merely as the geographical centre of China, but also as an emotional and historical anchor.
+                    </p>
+                    <p>
+                        For centuries, this metropolis—an agglomeration of the towns of <strong>Wuchang, Hankou, and Hanyang</strong>—has thrived as a crossroads of commerce, poetry, and revolution.
+                    </p>
+                    <p class="text-gray-600 italic border-l-4 border-gray-200 pl-4">
+                        "It is at once the spiritual home of the romantic Chu culture and the birthplace of China’s modern steel industry; a 'furnace city' of sweltering summers and a poetic landscape of mist-covered cherry blossoms."
+                    </p>
+                </div>
+                <div class="space-y-4 text-center">
+                    <div class="card overflow-hidden">
+                        <img src="14.jpg" alt="First Yangtze Bridge" class="w-full h-80 object-cover transform hover:scale-105 transition duration-700">
+                    </div>
+                    <p class="text-xs italic text-gray-400 uppercase tracking-widest text-[10px]">The first bridge of the Yangtze. (Source: 699pic.com)</p>
+                </div>
+            </div>
+            <div class="pull-quote">
+                <p class="text-3xl md:text-4xl font-bold text-[#C2332F] serif">"Wuhan, Different Every Day!"</p>
+            </div>
+        </section>
+
+        <!-- 2. Logistics -->
+        <section id="logistics" class="reveal space-y-12">
+            <h2 class="section-title text-3xl font-bold">2. Getting There – The Logistics of Arrival</h2>
+            
+            <div class="grid md:grid-cols-2 gap-10 text-gray-700">
+                <!-- Flight Strategy -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-[#005F8C] flex items-center border-b-2 border-gray-100 pb-2 uppercase tracking-tighter"><i data-lucide="plane" class="mr-3 text-[#C2332F]"></i> 2.1 Flight Strategy</h3>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <span class="step-tag uppercase">The Direct Route</span>
+                        <h4 class="font-bold text-xl mb-2 text-[#005F8C]">China Eastern Airlines (MU2566)</h4>
+                        <p class="mb-4 text-sm font-medium">The gold standard for time optimisation. A full-service red-eye flight departing KUL around <strong>02:05 AM</strong> and landing at <strong>07:15 AM</strong>.</p>
+                        <div class="flex items-center text-sm font-bold text-[#C2332F]">
+                            <i data-lucide="clock" size="16" class="mr-2"></i> 5h 10m Duration
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <span class="step-tag bg-gray-400 uppercase font-bold">Budget & Connecting</span>
+                        <p class="text-sm font-medium"><strong>Thai AirAsia (via Bangkok):</strong> Often lower fares. <br><strong>XiamenAir & China Southern:</strong> Excellent full-service options via XMN or CAN.</p>
+                    </div>
+                </div>
+
+                <!-- Visa & Entry -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-[#005F8C] flex items-center border-b-2 border-gray-100 pb-2 uppercase tracking-tighter"><i data-lucide="shield-check" class="mr-3 text-[#C2332F]"></i> 2.2 Seamless Entry</h3>
+                    <div class="bg-[#F0F7FA] p-8 rounded-2xl text-center relative overflow-hidden border border-blue-100 shadow-inner">
+                        <div class="absolute -right-8 -top-8 opacity-10 rotate-12">
+                            <i data-lucide="award" size="160" class="text-[#005F8C]"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <h4 class="text-4xl font-black text-[#C2332F] mb-2 italic tracking-tight uppercase">30 Days</h4>
+                            <p class="text-xl font-bold text-[#005F8C] mb-4 uppercase">Visa-Free for Malaysians</p>
+                            <p class="text-sm text-gray-700 leading-relaxed font-medium">Policy verified for 2026. Simply present a passport (6+ months validity) and a completed arrival card.</p>
+                        </div>
+                    </div>
+                    <div class="alert-box">
+                        <h4 class="font-bold text-[#C2332F] flex items-center mb-2 uppercase text-xs tracking-widest"><i data-lucide="alert-triangle" size="16" class="mr-2"></i> Mandatory Requirement</h4>
+                        <p class="text-sm text-red-900 leading-relaxed font-semibold italic">Accommodation Registration is mandatory. Failure to register at the local Police Station (Paichusuo) within 24 hours can result in complications.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flight Data Table -->
+            <div class="bg-white p-10 rounded-3xl shadow-xl border border-gray-50">
+                <div class="dashboard-header">
+                    <div class="w-4 h-4 bg-[#C2332F]"></div>
+                    <h3 class="text-xl font-black text-[#005F8C] uppercase tracking-widest">Comparative Flight Matrix (2026)</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[900px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-[#005F8C] text-[10px] uppercase tracking-widest">
+                                <th class="p-5 font-bold border-b">Carrier</th>
+                                <th class="p-5 font-bold border-b">Route</th>
+                                <th class="p-5 font-bold border-b text-center">Duration</th>
+                                <th class="p-5 font-bold border-b text-center">Return Cost (MYR)</th>
+                                <th class="p-5 font-bold border-b">Traveller Profile</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="hover:bg-blue-50 transition border-b">
+                                <td class="p-5 font-black text-[#C2332F]">China Eastern (MU)</td>
+                                <td class="p-5 font-medium">Direct</td>
+                                <td class="p-5 text-center font-bold text-[#C2332F]">~5h 10m</td>
+                                <td class="p-5 text-center font-bold">1,200 - 1,900</td>
+                                <td class="p-5 italic text-gray-500 font-medium">Solo Travellers & Time-Optimisers</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition border-b">
+                                <td class="p-5 font-bold text-[#005F8C]">Thai AirAsia (FD)</td>
+                                <td class="p-5 text-gray-600 italic">1 Stop (via DMK)</td>
+                                <td class="p-5 text-center">~9h - 12h</td>
+                                <td class="p-5 text-center font-bold">1,000 - 1,500</td>
+                                <td class="p-5 italic text-gray-500 font-medium">Budget-Conscious Explorers</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition border-b">
+                                <td class="p-5 font-bold text-[#005F8C]">China Southern</td>
+                                <td class="p-5 text-gray-600 italic">1 Stop (via CAN)</td>
+                                <td class="p-5 text-center">~9h 30m</td>
+                                <td class="p-5 text-center font-bold">1,300 - 2,200</td>
+                                <td class="p-5 italic text-gray-500 font-medium">Comfort Seekers & SkyTeam Members</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="p-5 font-bold text-[#005F8C]">XiamenAir</td>
+                                <td class="p-5 text-gray-600 italic">1 Stop (via XMN)</td>
+                                <td class="p-5 text-center">~10h 15m</td>
+                                <td class="p-5 text-center font-bold">1,000 - 1,600</td>
+                                <td class="p-5 italic text-gray-500 font-medium">Value-Driven Full Service</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-6 text-[10px] italic text-gray-400 border-t pt-4 uppercase tracking-widest text-center font-bold">Return tickets including taxes.</p>
+            </div>
+        </section>
+
+        <!-- 3. Highlights -->
+        <section id="highlights" class="reveal space-y-16">
+            <h2 class="section-title text-3xl font-bold">3. Destination Highlights: Echoes of Chu</h2>
+            <div class="grid md:grid-cols-2 gap-12 text-gray-700">
+                <!-- Yellow Crane Tower -->
+                <div class="card group">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="10.jpg" alt="Yellow Crane Tower" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <h3 class="absolute bottom-8 left-8 text-3xl font-black text-white italic uppercase tracking-tighter">Yellow Crane Tower</h3>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <p class="text-sm font-medium">Climbing its five stories offers a breathtaking view of the river—a poetic sentinel rank as one of the "Four Great Towers".</p>
+                        <div class="bg-gray-50 p-6 border-l-4 border-[#C2332F] text-xs italic text-gray-600 leading-loose">
+                            "Legend has it that Li Bai put down his brush in admiration here, refusing to write a poem after reading Cui Hao's masterpiece."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hubei Provincial Museum -->
+                <div class="card group">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="13.jpg" alt="Museum bells" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <h3 class="absolute bottom-8 left-8 text-3xl font-black text-white italic uppercase tracking-tighter text-right">Hubei Provincial Museum</h3>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <p class="text-sm font-medium">Features the legendary <strong>Sword of King Goujian of Yue</strong>—still razor-sharp after 2,000 years. Witness ancient metallurgy at its peak.</p>
+                        <p class="text-xs text-[#005F8C] font-black uppercase tracking-widest border-t pt-4 italic">Live Zenghouyi Chime Bells performances daily.</p>
+                    </div>
+                </div>
+
+                <!-- East Lake -->
+                <div class="card group">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="21.jpg" alt="East Lake" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <h3 class="absolute bottom-8 left-8 text-3xl font-black text-white italic uppercase tracking-tighter">East Lake (Donghu)</h3>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <p class="text-sm font-medium leading-relaxed">Six times larger than West Lake. Escape urban density via the 100km Greenway or enjoy cherry blossoms at Mo Hill in spring.</p>
+                    </div>
+                </div>
+
+                <!-- Yangtze Bridge -->
+                <div class="card group">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="16.jpg" alt="Bridge" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <h3 class="absolute bottom-8 left-8 text-3xl font-black text-white italic uppercase tracking-tighter">Yangtze River Bridge</h3>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <p class="text-sm font-bold leading-relaxed font-bold">Mao Zedong's vision turned barrier into thoroughfare. A Soviet-style industrial marvel where trains thunder below.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Culinary Journey with Interactive Carousel -->
+        <section id="culinary" class="reveal space-y-12">
+            <h2 class="section-title text-3xl font-bold">4. Culinary Journey: The Breakfast Capital</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center bg-white p-10 rounded-[3rem] shadow-xl border border-gray-50">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-4xl font-black text-[#C2332F] uppercase tracking-wide italic mb-4 uppercase tracking-tighter">Ritual of "Guo Zao"</h3>
+                        <p class="text-lg leading-relaxed text-gray-700 font-medium italic">Breakfast is a loud, communal affair. Master the skill of <strong>eating while walking</strong>—the true initiation into local life.</p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-[#C2332F] shrink-0 shadow-sm font-black italic">6 RMB</div>
+                            <div>
+                                <h4 class="font-black text-[#005F8C] uppercase text-sm tracking-widest underline decoration-[#C2332F] decoration-2">Hot Dry Noodles</h4>
+                                <p class="text-sm text-gray-600 font-medium leading-relaxed">Rich sesame paste and chili oil (~MYR 3.7). Firm, alkaline, and chewy texture that defines the city's spirit.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-[#005F8C] shrink-0 shadow-sm"><i data-lucide="award"></i></div>
+                            <div>
+                                <h4 class="font-black text-[#005F8C] uppercase text-sm tracking-widest">Local Masterpieces</h4>
+                                <p class="text-sm text-gray-600 font-medium leading-relaxed"><strong>Doupi:</strong> Minced meat and sticky rice. <br><strong>Lotus Root Soup:</strong> Hearty winter comfort from the "Province of Thousand Lakes."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Food Carousel -->
+                <div class="carousel-container shadow-2xl border-[12px] border-white ring-1 ring-gray-100">
+                    <div class="carousel-slides" id="culinaryCarousel">
+                        <!-- Slide 1: Hot Dry Noodles -->
+                        <div class="carousel-slide">
+                            <img src="6.jpg" alt="Hot Dry Noodles">
+                            <div class="carousel-caption">
+                                <h4 class="text-2xl font-black uppercase tracking-[0.2em] text-[#C2332F]">Hot Dry Noodles</h4>
+                                <p class="text-sm opacity-90 font-bold uppercase italic tracking-tighter">The Signature Start of Any Wuhan Day</p>
+                            </div>
+                        </div>
+                        <!-- Slide 2: Doupi -->
+                        <div class="carousel-slide">
+                            <img src="3.jpg" alt="Doupi">
+                            <div class="carousel-caption">
+                                <h4 class="text-2xl font-black uppercase tracking-[0.2em] text-[#C2332F]">Golden Doupi</h4>
+                                <p class="text-sm opacity-90 font-bold uppercase italic tracking-tighter">Crispy Bean Skin with Savoury Sticky Rice</p>
+                            </div>
+                        </div>
+                        <!-- Slide 3: Wuchang Fish -->
+                        <div class="carousel-slide">
+                            <img src="20.jpg" alt="Wuchang Fish">
+                            <div class="carousel-caption">
+                                <h4 class="text-2xl font-black uppercase tracking-[0.2em] text-[#C2332F]">Wuchang Fish</h4>
+                                <p class="text-sm opacity-90 font-bold uppercase italic tracking-tighter">Tender Freshwater Delicacy</p>
+                            </div>
+                        </div>
+                        <!-- Slide 4: Lotus Root Soup -->
+                        <div class="carousel-slide">
+                            <img src="1.jpg" alt="Lotus Root Soup">
+                            <div class="carousel-caption">
+                                <h4 class="text-2xl font-black uppercase tracking-[0.2em] text-[#C2332F]">Lotus Root Soup</h4>
+                                <p class="text-sm opacity-90 font-bold uppercase italic tracking-tighter">Hearty Rib Stew for the River City Winter</p>
+                            </div>
+                        </div>
+                        <!-- Slide 5: Duck Necks -->
+                        <div class="carousel-slide">
+                            <img src="4.jpg" alt="Duck Necks">
+                            <div class="carousel-caption">
+                                <h4 class="text-2xl font-black uppercase tracking-[0.2em] text-[#C2332F]">Spicy Duck Necks</h4>
+                                <p class="text-sm opacity-90 font-bold uppercase italic tracking-tighter">Ubiquitous Ma-La Snacks for the Bold</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carousel Controls -->
+                    <div class="carousel-btn left-4" onclick="moveFoodSlide(-1)"><i data-lucide="chevron-left"></i></div>
+                    <div class="carousel-btn right-4" onclick="moveFoodSlide(1)"><i data-lucide="chevron-right"></i></div>
+
+                    <!-- Indicators -->
+                    <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3 z-20" id="foodDots">
+                        <div class="carousel-dot active" onclick="setFoodSlide(0)"></div>
+                        <div class="carousel-dot" onclick="setFoodSlide(1)"></div>
+                        <div class="carousel-dot" onclick="setFoodSlide(2)"></div>
+                        <div class="carousel-dot" onclick="setFoodSlide(3)"></div>
+                        <div class="carousel-dot" onclick="setFoodSlide(4)"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Experiences -->
+        <section id="experiences" class="reveal space-y-12">
+            <h2 class="section-title text-3xl font-bold">5. Experiences: Rhythms of the River City</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Ferry -->
+                <div class="card bg-[#005F8C] text-white flex flex-col group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="2.jpg" alt="Yangtze Ferry" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-black mb-4 flex items-center italic uppercase tracking-wider"><i data-lucide="waves" class="mr-3"></i> 1.5 RMB Romance</h3>
+                            <p class="text-sm opacity-90 italic">"Bridges are faster, but only on the ferry can one truly smell the river."</p>
+                        </div>
+                        <div class="mt-8 font-black text-4xl text-blue-300 italic opacity-80 uppercase tracking-tighter">~MYR 0.90</div>
+                    </div>
+                </div>
+                <!-- Waterfront -->
+                <div class="card flex flex-col">
+                    <div class="h-48 overflow-hidden">
+                        <img src="8.jpg" alt="Hankou Waterfront" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 flex-1">
+                        <h3 class="text-xl font-bold text-[#005F8C] mb-4 flex items-center uppercase tracking-wider"><i data-lucide="users" class="mr-3 text-[#C2332F]"></i> The Living Room</h3>
+                        <p class="text-sm text-gray-600 font-medium"><strong>Hankou Waterfront:</strong> World's largest riverside park. Watch retirees flying kites where "Steel" meets "Soul".</p>
+                    </div>
+                </div>
+                <!-- Swimmers -->
+                <div class="card flex flex-col border-b-8 border-[#C2332F]">
+                    <div class="h-48 overflow-hidden">
+                        <img src="17.png" alt="Winter Swimmers" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 flex-1">
+                        <h3 class="text-xl font-bold text-[#005F8C] mb-4 flex items-center uppercase tracking-wider"><i data-lucide="thermometer-snowflake" class="mr-3 text-[#C2332F]"></i> Defying the Chill</h3>
+                        <p class="text-sm text-gray-600 font-medium italic">"Daye" (Grandpas) in the icy Yangtze shouting: <em>"It's not cold! Come down!"</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Reflections -->
+        <section id="reflections" class="reveal bg-gradient-to-br from-[#005F8C] to-[#002F44] text-white p-16 rounded-[3rem] shadow-2xl relative overflow-hidden">
+            <div class="relative z-10 max-w-4xl space-y-10">
+                <h2 class="text-5xl font-black italic mb-8 uppercase tracking-tighter border-b border-white border-opacity-20 pb-6">6. Personal Reflections</h2>
+                <div class="grid md:grid-cols-2 gap-12 text-lg leading-loose font-light opacity-90 italic">
+                    <p>Wuhan bears the title <strong>"City of Heroes"</strong>. Throughout the journey, it becomes clear this spirit is woven into the very fabric of everyday life—from the swimmers to the passionate shouts over breakfast noodles.</p>
+                    <p>Participation is key. Don't be intimidated by the noise—it is merely the sound of a city <strong>fiercely alive</strong>. Appreciate the steady flow of the Yangtze.</p>
+                </div>
+                <div class="flex items-center space-x-6 pt-6">
+                    <div class="h-px w-24 bg-[#C2332F] border-b-2"></div>
+                    <span class="uppercase tracking-[0.5em] font-black text-[10px]">Lessons from the River</span>
+                </div>
+            </div>
+            <div class="absolute right-0 bottom-0 opacity-5 pointer-events-none transform translate-x-1/4 translate-y-1/4">
+                <i data-lucide="anchor" size="700" class="text-white"></i>
+            </div>
+        </section>
+
+        <!-- 8. Conclusion -->
+        <section id="conclusion" class="reveal max-w-4xl mx-auto text-center space-y-12 py-12">
+            <div class="inline-block p-4 border-y-4 border-[#005F8C]">
+                <h2 class="text-5xl font-black text-[#005F8C] uppercase tracking-[0.3em] italic">Conclusion</h2>
+            </div>
+            <div class="space-y-10 text-xl leading-relaxed text-gray-700 font-medium serif italic px-6">
+                <p>As the final evening settles over the Hankou Waterfront, watching the neon skyline reflect upon the dark waters of the Yangtze, the journey comes full circle.</p>
+                <p>Travellers encounter a far richer character than imagined: the <strong>“Steam”</strong> in fiery noodles, the <strong>“Steel”</strong> in industrial bridges, and the <strong>“Soul”</strong> in the spirit of its people.</p>
+                <div class="pt-10">
+                    <p class="font-black text-[#C2332F] text-3xl uppercase tracking-tighter italic">"Wuhan teaches that beauty is not always quiet—it is loud, spicy, and raw."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Guide -->
+        <section id="guide" class="reveal space-y-12">
+            <h2 class="section-title text-3xl font-bold">Practical Traveller's Guide</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Stay -->
+                <div class="card p-8 border-t-[8px] border-[#005F8C]">
+                    <h3 class="font-black text-[#005F8C] mb-8 flex items-center uppercase tracking-widest text-xs italic"><i data-lucide="hotel" class="mr-3 text-[#C2332F]"></i> Accommodation</h3>
+                    <ul class="space-y-6 text-sm font-bold">
+                        <li class="flex flex-col"><span class="text-[#C2332F] text-[10px] tracking-widest uppercase italic">Economy</span> <span class="text-gray-600 font-medium">Youth hostels near Art Institute (~MYR 49)</span></li>
+                        <li class="flex flex-col"><span class="text-[#005F8C] text-[10px] tracking-widest uppercase italic">Mid-Range</span> <span class="text-gray-600 font-medium">Jianghan Road or Wuchang (~MYR 183-305)</span></li>
+                        <li class="flex flex-col"><span class="text-[#005F8C] text-[10px] tracking-widest uppercase italic">Luxury</span> <span class="text-gray-600 font-medium">Hankou Waterfront hotels (~MYR 490+)</span></li>
+                    </ul>
+                </div>
+                <!-- Budget -->
+                <div class="card p-8 border-t-[8px] border-[#005F8C]">
+                    <h3 class="font-black text-[#005F8C] mb-8 flex items-center uppercase tracking-widest text-xs italic"><i data-lucide="wallet" class="mr-3 text-[#C2332F]"></i> Budget Tips</h3>
+                    <ul class="space-y-4 text-sm text-gray-700 font-bold uppercase tracking-tighter">
+                        <li class="flex items-start bg-gray-50 p-3 rounded-xl border border-gray-100 shadow-sm"><i data-lucide="check" class="mr-2 text-green-600 shrink-0" size="18"></i> Public Ferry (~MYR 0.90) is the best hack.</li>
+                        <li class="flex items-start bg-gray-50 p-3 rounded-xl border border-gray-100 shadow-sm"><i data-lucide="check" class="mr-2 text-green-600 shrink-0" size="18"></i> Student IDs grant half-price entry.</li>
+                        <li class="flex items-start bg-gray-50 p-3 rounded-xl border border-gray-100 shadow-sm"><i data-lucide="check" class="mr-2 text-green-600 shrink-0" size="18"></i> Provincial Museum & East Lake are FREE.</li>
+                    </ul>
+                </div>
+                <!-- Reminders -->
+                <div class="card p-8 border-t-[8px] border-[#C2332F]">
+                    <h3 class="font-black text-[#C2332F] mb-8 flex items-center uppercase tracking-widest text-xs italic"><i data-lucide="alert-triangle" class="mr-3"></i> Critical Reminders</h3>
+                    <ul class="space-y-4 text-xs text-gray-700 font-bold uppercase tracking-tight">
+                        <li class="flex items-start bg-red-50 p-3 rounded-xl border border-red-100"><i data-lucide="fingerprint" class="mr-3 text-red-600 shrink-0" size="20"></i> PHYSICAL PASSPORT required for all entries.</li>
+                        <li class="flex items-start bg-blue-50 p-3 rounded-xl border border-blue-100"><i data-lucide="smartphone" class="mr-3 text-blue-600 shrink-0" size="20"></i> Alipay/WeChat essential; cash is difficult.</li>
+                        <li class="flex items-start bg-orange-50 p-3 rounded-xl border border-orange-100"><i data-lucide="flame" class="mr-3 text-orange-600 shrink-0" size="20"></i> Start with "Wei La" (Mild Spicy); rich food.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white py-24 text-center border-t border-gray-100">
+        <div class="max-w-2xl mx-auto space-y-10 px-6">
+            <div class="flex justify-center space-x-4">
+                <div class="w-3 h-3 bg-[#005F8C] rounded-full shadow-lg"></div>
+                <div class="w-3 h-3 bg-[#C2332F] rounded-full shadow-lg"></div>
+                <div class="w-3 h-3 bg-[#005F8C] rounded-full shadow-lg"></div>
+            </div>
+            <h2 class="text-6xl font-black text-[#005F8C] italic tracking-tighter uppercase">See you in Wuhan</h2>
+            <p class="text-gray-400 tracking-[1em] uppercase text-[10px] font-black">— End of Journey —</p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-12 px-14 py-6 bg-[#005F8C] text-white rounded-full hover:scale-105 transition-transform shadow-2xl font-black uppercase text-[10px] tracking-[0.4em]">Return to Top</button>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Scroll Reveal Logic
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Culinary Food Carousel Logic
+        let currentFoodSlide = 0;
+        const totalFoodSlides = 5;
+        const foodSlidesContainer = document.getElementById('culinaryCarousel');
+        const foodDots = document.querySelectorAll('#foodDots .carousel-dot');
+
+        function updateFoodCarousel() {
+            foodSlidesContainer.style.transform = `translateX(-${currentFoodSlide * 100}%)`;
+            foodDots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentFoodSlide);
+            });
+        }
+
+        function moveFoodSlide(dir) {
+            currentFoodSlide = (currentFoodSlide + dir + totalFoodSlides) % totalFoodSlides;
+            updateFoodCarousel();
+        }
+
+        function setFoodSlide(idx) {
+            currentFoodSlide = idx;
+            updateFoodCarousel();
+        }
+
+        // Auto play carousel every 6 seconds
+        let autoPlay = setInterval(() => moveFoodSlide(1), 6000);
+
+        // Pause auto-play on hover (Optional UX enhancement)
+        const carousel = document.querySelector('.carousel-container');
+        carousel.addEventListener('mouseenter', () => clearInterval(autoPlay));
+        carousel.addEventListener('mouseleave', () => autoPlay = setInterval(() => moveFoodSlide(1), 6000));
+    </script>
+</body>
+</html>
